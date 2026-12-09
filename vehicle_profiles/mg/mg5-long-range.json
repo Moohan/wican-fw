@@ -1,0 +1,93 @@
+{
+  "car_model": "MG: MG5 EV Long Range (2020-2023, experimental)",
+  "comment": "Untested on WiCAN/MG5 hardware. Existing SOC scaling retained pending comparison with dashboard SOC. OVMS MG5 documents an alarm risk when polling locked/charging vehicles; manual polling only until verified. COOLANT_TMP is BMS coolant temperature. CHARGING is true only for BMS states 6 or 7. Source: OVMS vehicle_mgev at 0d4f8b941f2ac6346b23a9c704b12faff82053dd (vehicle_mg5.cpp, mg_obd_pids.h, mg_poll_bms.cpp, mg_poll_vcu.cpp, mg_poll_atc.cpp).",
+  "add_to_docs": false,
+  "init": "ATSP6;ATST64;",
+  "pids": [
+    {
+      "pid": "22B0461",
+      "pid_init": "ATSH7E5;ATCRA7ED;",
+      "parameters": {
+        "SOC": "[B4:B5]*1.035/10",
+        "SOC_R": "[B4:B5]/10"
+      }
+    },
+    {
+      "pid": "22B061",
+      "pid_init": "ATSH7E5;ATCRA7ED;",
+      "parameters": {
+        "SOH": "[B4:B5]/100"
+      }
+    },
+    {
+      "pid": "22B0561",
+      "pid_init": "ATSH7E5;ATCRA7ED;",
+      "parameters": {
+        "BATT_TEMP": "(B4/2)-40"
+      }
+    },
+    {
+      "pid": "22B042",
+      "pid_init": "ATSH7E5;ATCRA7ED;",
+      "parameters": {
+        "HV_V": "[B4:B5]*0.25"
+      }
+    },
+    {
+      "pid": "22B0431",
+      "pid_init": "ATSH7E5;ATCRA7ED;",
+      "parameters": {
+        "HV_A": "([B4:B5]-40000)/40"
+      }
+    },
+    {
+      "pid": "22B0481",
+      "pid_init": "ATSH7E5;ATCRA7ED;",
+      "parameters": {
+        "CHARGING": "(((((B4&254)^6)-1)&256)/256)"
+      }
+    },
+    {
+      "pid": "22B0581",
+      "pid_init": "ATSH7E5;ATCRA7ED;",
+      "parameters": {
+        "HV_C_V_MAX": "[B4:B5]/1000"
+      }
+    },
+    {
+      "pid": "22B0591",
+      "pid_init": "ATSH7E5;ATCRA7ED;",
+      "parameters": {
+        "HV_C_V_MIN": "[B4:B5]/1000"
+      }
+    },
+    {
+      "pid": "22B05C1",
+      "pid_init": "ATSH7E5;ATCRA7ED;",
+      "parameters": {
+        "COOLANT_TMP": "B4/2-40"
+      }
+    },
+    {
+      "pid": "22BA001",
+      "pid_init": "ATSH7E3;ATCRA7EB;",
+      "parameters": {
+        "SPEED": "([B4:B5]-20000)/100"
+      }
+    },
+    {
+      "pid": "22E1011",
+      "pid_init": "ATSH7E3;ATCRA7EB;",
+      "parameters": {
+        "ODOMETER": "[B4:B6]"
+      }
+    },
+    {
+      "pid": "22E01B1",
+      "pid_init": "ATSH750;ATCRA758;",
+      "parameters": {
+        "OUTSIDE_TEMPERATURE": "[B4:B5]/10-40"
+      }
+    }
+  ]
+}
